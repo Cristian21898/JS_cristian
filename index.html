@@ -1,44 +1,60 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Entregable1 - Simulador de Salidas Ciclistas</title>
-
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <meta name="description" content="Entrega 1 - Simulador de Salidas Ciclistas (Entradas: prompt/confirm; Salidas: consola/alert).">
+  <meta charset="UTF-8">
+  <title>Simulador de Salidas Ciclistas</title>
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body class="bg-light text-dark">
+<body>
+  <div class="container">
+    <h1>Simulador de Salidas Ciclistas</h1>
 
-  <header class="container py-4">
-    <h1 class="display-6">Simulador de Salidas Ciclistas</h1>
-    <p class="lead">Este simulador permite ingresar salidas en bicicleta (distancia y tipo de terreno), estima tiempo, calorías consumidas y sugiere paradas/talleres. La interacción principal del ejercicio se realiza mediante la Consola JS y cuadros de diálogo (prompt/confirm/alert).</p>
-  </header>
+    <!-- Formulario -->
+    <form id="formSalida">
+      <label>Distancia (km):</label>
+      <input type="number" id="distancia" step="0.1" required>
 
-  <main class="container mb-5">
-    <section class="card p-4">
-      <h2>Instrucciones de uso</h2>
-      <ol>
-        <li>Abre la página en el navegador.</li>
-        <li>Abre la Consola JS (F12 o Ctrl+Shift+I → pestaña Console).</li>
-        <li>Interactúa con los cuadros de diálogo que aparecerán (prompt / confirm / alert).</li>
-        <li>En la consola verás el resumen y una tabla con todas las salidas registradas.</li>
-      </ol>
+      <label>Terreno:</label>
+      <select id="terreno" required>
+        <option value="llano">Llano</option>
+        <option value="colinas">Colinas</option>
+        <option value="montana">Montaña</option>
+        <option value="mixto">Mixto</option>
+      </select>
 
+      <label>
+        <input type="checkbox" id="parada">
+        ¿Parada técnica?
+      </label>
 
-      <button id="btnIniciar" class="btn btn-primary">Iniciar simulador (run)</button>
+      <button type="submit">Registrar salida</button>
+    </form>
+
+    <!-- Resultados -->
+    <section id="resultados">
+      <h2>Resultados de la salida</h2>
+      <div id="resultadoActual"></div>
     </section>
-  </main>
 
-  <footer class="container py-4 text-muted small">
-    Entregable 1 - Simulador - Cristian Villarreal - 2025
-  </footer>
+    <!-- Historial -->
+    <section id="historial">
+      <h2>Historial de salidas</h2>
+      <table id="tablaHistorial">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Distancia (km)</th>
+            <th>Terreno</th>
+            <th>Tiempo</th>
+            <th>Calorías</th>
+            <th>Recomendación</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </div>
 
-  <!-- REFERENCIA AL JS -->
-  <script src="js/simulador.js" defer></script>
-  <!-- Bootstrap JS-->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/simulador.js"></script>
 </body>
 </html>

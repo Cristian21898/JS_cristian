@@ -1,0 +1,5 @@
+[
+  { "nombre": "Taller Bicifix", "ciudad": "Centro", "contacto": "555-111" },
+  { "nombre": "ReparaBike", "ciudad": "Norte", "contacto": "555-222" },
+  { "nombre": "CicloTech", "ciudad": "Sur", "contacto": "555-333" }
+]

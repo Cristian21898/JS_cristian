@@ -1,9 +1,6 @@
-/* simulador.js
-    Entregable 2 - Simulador de Salidas Ciclistas
-    Interacción DOM + Eventos + LocalStorage
-*/
+/* simulador.js - Proyecto Final */
 
-/* ---------- CONSTANTES Y DATOS BASE ---------- */
+/* ---------- CONSTANTES ---------- */
 const CALORIAS_POR_KM = 30;
 const VELOCIDAD_BASE_KMH = 18;
 const TERRAIN_SPEED_MOD = {
@@ -13,16 +10,20 @@ const TERRAIN_SPEED_MOD = {
   mixto: 0.9
 };
 
-const TALLERES = [
-  { nombre: "Taller Bicifix", ciudad: "Centro", contacto: "555-111" },
-  { nombre: "ReparaBike", ciudad: "Norte", contacto: "555-222" },
-  { nombre: "CicloTech", ciudad: "Sur", contacto: "555-333" }
-];
-
 /* ---------- ESTADO ---------- */
+let talleres = [];
 let salidas = JSON.parse(localStorage.getItem("salidas")) || [];
 
 /* ---------- FUNCIONES ---------- */
+async function cargarTalleres() {
+  try {
+    const res = await fetch("data/talleres.json");
+    talleres = await res.json();
+  } catch (error) {
+    console.error("Error al cargar talleres:", error);
+  }
+}
+
 function procesarSalida(distancia, terreno, necesitaParada) {
   const mod = TERRAIN_SPEED_MOD[terreno];
   const velocidadEstim = VELOCIDAD_BASE_KMH * mod;
@@ -34,8 +35,8 @@ function procesarSalida(distancia, terreno, necesitaParada) {
   const caloriasEstim = Math.round(distancia * CALORIAS_POR_KM);
 
   let recomendacion = "No requiere parada técnica.";
-  if (necesitaParada) {
-    const taller = TALLERES[0];
+  if (necesitaParada && talleres.length > 0) {
+    const taller = talleres[0]; // Simulamos el primero como recomendación
     recomendacion = `Sugerencia: ${taller.nombre} (${taller.ciudad}) - ${taller.contacto}`;
   }
 
@@ -58,6 +59,14 @@ function mostrarResultado(resultado) {
     <p><strong>Calorías:</strong> ${resultado.calorias} kcal</p>
     <p><strong>${resultado.recomendacion}</strong></p>
   `;
+
+  // Usamos SweetAlert2 como retroalimentación
+  Swal.fire({
+    title: "¡Salida registrada!",
+    text: `Distancia: ${resultado.distancia} km - Tiempo: ${resultado.tiempo}`,
+    icon: "success",
+    confirmButtonText: "Ok"
+  });
 }
 
 function actualizarHistorial() {
@@ -78,7 +87,8 @@ function actualizarHistorial() {
 }
 
 /* ---------- EVENTOS ---------- */
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  await cargarTalleres();
   actualizarHistorial();
 
   const form = document.getElementById("formSalida");
@@ -90,13 +100,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const parada = document.getElementById("parada").checked;
 
     if (!distancia || distancia <= 0) {
-      alert("Por favor ingrese una distancia válida.");
+      Swal.fire({
+        title: "Error",
+        text: "Por favor ingresa una distancia válida.",
+        icon: "error"
+      });
       return;
     }
 
     const resultado = procesarSalida(distancia, terreno, parada);
     salidas.push(resultado);
-
     localStorage.setItem("salidas", JSON.stringify(salidas));
 
     mostrarResultado(resultado);
